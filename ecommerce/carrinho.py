@@ -1,4 +1,5 @@
 from ecommerce.item_carrinho import ItemCarrinho
+from ecommerce.pedido import Pedido
 
 
 class Carrinho:
@@ -19,6 +20,14 @@ class Carrinho:
 
     def quantidade_itens(self) -> int:
         return len(self.itens)
+
+    def finalizar(self) -> Pedido:
+        if not self.itens:
+            raise ValueError("Carrinho vazio")
+        pedido = Pedido()
+        for item in self.itens:
+            pedido.adicionar_item(item.produto, item.quantidade)
+            return pedido
 
 
 if __name__ == "__main__":  # 
