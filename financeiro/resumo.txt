@@ -1,0 +1,28 @@
+Parte 1:
+
+1. Criar conta "Nubank" (saldo inicial: R$ 0)
+
+2. Registrar lançamentos de março/2026:
+   • Salário        +R$ 5.000  (categoria: Salário)
+   • Aluguel        −R$ 1.500  (categoria: Moradia)
+   • Mercado        −R$   500  (categoria: Alimentação)
+   • Freelance      +R$   800  (categoria: Salário)
+
+3. Aplicar cada lançamento na conta
+   → Saldo final da conta: R$ 3.800
+
+4. Fechar março/2026:
+   • 4 lançamentos
+   • Créditos: R$ 5.800
+   • Débitos:  R$ 2.000
+   • Saldo:    R$ 3.800  ✓ (igual ao saldo da conta)
+
+5. Conciliar transferência:
+   • Pix enviado   −R$ 200
+   • Pix recebido  +R$ 200
+   → Conciliado ✓
+
+6. Gerar extrato de março/2026:
+   • 4 lançamentos | Créditos R$ 5.800 | Débitos R$ 2.000 | Saldo R$ 3.800
+
+Parte 2:

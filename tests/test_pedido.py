@@ -1,8 +1,10 @@
 import pytest
 from ecommerce.categoria import Categoria
-from ecommerce.pedido import Pedido
+from ecommerce.pedido import Pedido, 
 from ecommerce.produto import Produto
-
+from ecommerce.estrategia_desconto import DescontoPercentual, SemDesconto
+from ecommerce.cupom import Cupom
+from datetime import date, timedelta
 
 class TestPedido:
 
@@ -70,3 +72,41 @@ class TestPedido:
         pedido.adicionar_item(self.notebook, 1)
         with pytest.raises(ValueError):
             pedido.enviar()
+
+    def test_calcular_total_sem_estrategia(self) -> None:
+        pedido = Pedido()
+        pedido.adicionar_item(self.notebook, 1)
+        assert pedido.calcular_total() == 3500.0
+
+    def test_calcular_total_com_estrategia_sem_desconto(self) -> None:
+        pedido = Pedido()
+        pedido.adicionar_item(self.notebook, 1)
+        assert pedido.calcular_total(SemDesconto()) == 3500.0
+
+    def test_calcular_total_com_desconto_percentual(self) -> None:
+        pedido = Pedido()
+        pedido.adicionar_item(self.notebook, 1)
+        assert pedido.calcular_total(DescontoPercentual(15)) == 3500.0 * 0.85
+
+    def test_aplicar_cupom_valido(self) -> None:
+        pedido = Pedido()
+        pedido.adicionar_item(self.notebook, 1)
+        cupom = Cupom("BEMVINDO10", date.today() + timedelta(days=1), DescontoPercentual(10))
+        pedido.aplicar_cupom(cupom)
+        assert pedido.cupom is cupom
+        assert pedido.calcular_total() == 3500.0 * 0.90
+
+    def test_aplicar_cupom_expirado_lanca_erro(self) -> None:
+        pedido = Pedido()
+        pedido.adicionar_item(self.notebook, 1)
+        cupom = Cupom("PROMOANTIGA", date.today() - timedelta(days=1), DescontoPercentual(10))
+        with pytest.raises(ValueError):
+            pedido.aplicar_cupom(cupom)
+
+    def test_pagamento_reflete_desconto_do_cupom(self) -> None:
+        pedido = Pedido()
+        pedido.adicionar_item(self.notebook, 1)
+        cupom = Cupom("BEMVINDO10", date.today() + timedelta(days=1), DescontoPercentual(10))
+        pedido.aplicar_cupom(cupom)
+        pedido.confirmar_pagamento()
+        assert pedido.pagamento.valor == 3500.0 * 0.90
